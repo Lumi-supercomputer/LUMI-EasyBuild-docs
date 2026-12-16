@@ -8,6 +8,22 @@ hide:
 
 # What's new in the LUMI software stack
 
+## Release 20261216
+
+No further releases are planned before the LUMI system maintenance starting on January 11.
+
+-   [SuperLU_DIST](s/SuperLU_DIST/index.md) with HIP support for cpeCray and cpeGNU.
+
+-   Update of [Kokkos](k/Kokkos/index.md) and [Kokkos-kernels](k/Kokkos-kernels/index.md)
+
+-   [ccpe/26.03 containers](c/ccpe/index.md): Update with the software stacks as they will
+    be deployed after the system update of January 11. Only minor changes are expected at
+    the moment compared to the content of these containers.
+
+    More information will also become available in the 
+    ["Expected changes during the January 2027 maintenance" document](https://lumi-supercomputer.github.io/LUMI-training-materials/User-Updates/Update-202701/).
+
+
 ## Release 20261127
 
 -   The `craype-accel-none` module is now available as a way to unload any

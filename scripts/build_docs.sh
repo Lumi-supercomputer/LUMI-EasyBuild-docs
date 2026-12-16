@@ -367,18 +367,27 @@ echo -e "<span class='lumi-software-smallbutton-container'></span>: Singularity 
 #
 last_group='.'
 
+# As the original single ls produced too much output, we need to split up.
+# To avoid too long variables we also clean up as soon as we add something to the string.
+package_dir_list="$(/bin/ls -1 $prefix_stack/*/*/*.eb $prefix_stack/__archive__/*/*/*.eb | sed -e 's|.*/easyconfigs/\(.*/.*\)/.*\.eb|\1|' -e 's|__archive__/||' -e 's|.*/other_packages/\(.*/.*\)/.*\.md|\1|' | sort -uf)"
+package_dir_list="$package_dir_list $(/bin/ls -1 $prefix_contrib/*/*/*.eb $prefix_contrib/__archive__/*/*/*.eb | sed -e 's|.*/easyconfigs/\(.*/.*\)/.*\.eb|\1|' -e 's|__archive__/||' -e 's|.*/other_packages/\(.*/.*\)/.*\.md|\1|' | sort -uf)"
+package_dir_list="$package_dir_list $(/bin/ls -1 $prefix_container/*/*/*.eb $prefix_container/__archive__/*/*/*.eb | sed -e 's|.*/easyconfigs/\(.*/.*\)/.*\.eb|\1|' -e 's|__archive__/||' -e 's|.*/other_packages/\(.*/.*\)/.*\.md|\1|' | sort -uf)"
+package_dir_list="$package_dir_list $(/bin/ls -1 $prefix_other/*/*/*.md | sed -e 's|.*/easyconfigs/\(.*/.*\)/.*\.eb|\1|' -e 's|__archive__/||' -e 's|.*/other_packages/\(.*/.*\)/.*\.md|\1|' | sort -uf)"
+package_dir_list="$(printf '%s\n' "${package_dir_list[@]}" | sort -uf)"
+
 #
 # Loop over all packages
 #
 # Below: Letter p and all special packages as then we have a bit of everything to test.
 #for package_dir in $(/bin/ls -1 $prefix_stack/p/*/*.eb $prefix_stack/__archive__/p/*/*.eb $prefix_contrib/p/*/*.eb $prefix_contrib/__archive__/p/*/*.eb $prefix_container/p/*/*.eb $prefix_container/__archive__/p/*/*.eb $prefix_other/*/*/*.md | sed -e 's|.*/easyconfigs/\(.*/.*\)/.*\.eb|\1|' | sed -e 's|__archive__/||' sed -e 's|.*/other_packages/\(.*/.*\)/.*\.md|\1|' | sort -uf)
-for package_dir in $(/bin/ls -1 $prefix_stack/*/*/*.eb $prefix_stack/__archive__/*/*/*.eb \
-                                $prefix_contrib/*/*/*.eb $prefix_contrib/__archive__/*/*/*.eb \
-                                $prefix_container/*/*/*.eb $prefix_container/__archive__/*/*/*.eb \
-                                $prefix_other/*/*/*.md \
-                     | sed -e 's|.*/easyconfigs/\(.*/.*\)/.*\.eb|\1|' | sed -e 's|__archive__/||' \
-                     | sed -e 's|.*/other_packages/\(.*/.*\)/.*\.md|\1|' \
-                     | sort -uf)
+#for package_dir in $(/bin/ls -1 $prefix_stack/*/*/*.eb $prefix_stack/__archive__/*/*/*.eb \
+#                                $prefix_contrib/*/*/*.eb $prefix_contrib/__archive__/*/*/*.eb \
+#                                $prefix_container/*/*/*.eb $prefix_container/__archive__/*/*/*.eb \
+#                                $prefix_other/*/*/*.md \
+#                     | sed -e 's|.*/easyconfigs/\(.*/.*\)/.*\.eb|\1|' | sed -e 's|__archive__/||' \
+#                     | sed -e 's|.*/other_packages/\(.*/.*\)/.*\.md|\1|' \
+#                     | sort -uf)
+for package_dir in $package_dir_list
 do
 
 	>&2 echo "Processing $package_dir..." 
